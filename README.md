@@ -160,7 +160,12 @@ to publish in production
 - test config is there in admin as it should be 
 - test from console 
 
-`circleci local execute -e SLACK_ACCESS_TOKEN=xoxb-47737144055-4606269551878-bOLPfBq1x0ZvfC4OHbj7WgRP`
+Run CircleCI locally with the Slack token loaded from your local environment or secret manager:
+
+```bash
+: "${SLACK_ACCESS_TOKEN:?Set SLACK_ACCESS_TOKEN before running CircleCI locally}"
+circleci local execute -e SLACK_ACCESS_TOKEN="$SLACK_ACCESS_TOKEN"
+```
 
 ## MySql config  
 
@@ -407,4 +412,4 @@ todo
 
 ## to install aws 
 
-- sudo snap install aws-cli --classic 
+- sudo snap install aws-cli --classic
